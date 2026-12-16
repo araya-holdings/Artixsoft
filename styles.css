@@ -279,3 +279,46 @@ footer .logo{font-size:17px}footer .logo svg{width:32px;height:32px}
 .hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
 .msg{margin:0;font-weight:600;font-size:15px}
 .msg.ok{color:#1f7a45}.msg.bad{color:#b42318}.msg.info{color:var(--soft)}
+
+/* ===== Araya Tuition mocks ===== */
+.av{display:grid;place-items:center;border-radius:50%;color:#fff;font-weight:800;flex:none}
+.at-admin{position:absolute;inset:0;display:grid;grid-template-columns:21% minmax(0,1fr);background:#f6f5fd;font-family:Manrope,system-ui,sans-serif;font-size:1.55cqw;color:#1d1b3a;container-type:inline-size}
+.at-admin .sd{background:#25236b;color:#cfcdf3;padding:2.4cqw 1.4cqw;display:grid;gap:.6cqw;align-content:start;font-weight:600}
+.at-admin .sd b{color:#fff;font-size:1.8cqw;margin-bottom:1.6cqw;display:flex;align-items:center;gap:1cqw}
+.at-admin .sd b svg{width:3cqw;height:3cqw}
+.at-admin .sd span{padding:.9cqw 1.2cqw;border-radius:1cqw}
+.at-admin .sd .on{background:#ffc94d;color:#1d1b3a;font-weight:800}
+.at-admin .mn{padding:2.4cqw 3cqw;display:grid;gap:1.4cqw;align-content:start}
+.at-admin .hd{display:flex;justify-content:space-between;align-items:center}
+.at-admin h5{font-size:2.6cqw;margin:0;font-weight:800}
+.at-admin .hd em{font-style:normal;font-weight:800;color:#c0392b;background:#fde6e3;border-radius:99px;padding:.4cqw 1.4cqw;display:flex;align-items:center;gap:.7cqw}
+.at-admin .hd em i{width:1cqw;height:1cqw;border-radius:50%;background:#e5484d}
+.at-admin .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2cqw}
+.at-admin .tile{background:linear-gradient(160deg,#2f2d7a,#1d1b3a);color:#fff;border-radius:1.4cqw;padding:1.4cqw;display:grid;gap:.5cqw;justify-items:start;min-height:9cqw;border:.3cqw solid transparent}
+.at-admin .tile .av{width:4.2cqw;height:4.2cqw;font-size:1.5cqw}
+.at-admin .tile span{font-weight:700}
+.at-admin .tile small{font-weight:700;border-radius:99px;padding:.1cqw 1cqw;background:rgba(255,255,255,.15)}
+.at-admin .tile small.ok{background:#1f8f6a}
+.at-admin .tile.hand{border-color:#ffc94d}.at-admin .tile.hand small{background:#ffc94d;color:#1d1b3a}
+.at-admin .tile.idle{opacity:.75}
+.at-admin .row{display:grid;grid-template-columns:1fr 1fr;gap:1.2cqw}
+.at-admin .cd{background:#fff;border-radius:1.4cqw;padding:1.3cqw 1.6cqw;border-left:.6cqw solid #3d3a9e;box-shadow:0 1px 0 #e1def5;display:grid;gap:.3cqw}
+.at-admin .cd small{color:#615e85}
+.at-app{position:absolute;inset:0;background:#f6f5fd;color:#1d1b3a;font-family:Manrope,system-ui,sans-serif;font-size:4.2cqw;line-height:1.35;display:flex;flex-direction:column}
+.at-app .sb{display:flex;justify-content:space-between;padding:6% 8% 0;font-weight:700;font-size:3.8cqw}
+.at-app .pad{padding:4% 6% 0;flex:1;overflow:hidden;display:grid;gap:3cqw;align-content:start}
+.at-app .k{color:#3d3a9e;font-weight:800;font-size:3.4cqw;text-transform:uppercase;letter-spacing:.06em;margin-top:2cqw}
+.at-app h6{font-family:Sora,system-ui,sans-serif;font-size:8cqw;line-height:1.05;margin:0;font-weight:700}
+.at-app .kid{display:flex;gap:3cqw;align-items:center;background:#fff;border-radius:4cqw;padding:3cqw}
+.at-app .kid .av{width:10cqw;height:10cqw;font-size:3.6cqw}
+.at-app .kid small{display:block;color:#615e85;font-size:3.4cqw}
+.at-app .bar{display:grid;gap:1.2cqw;font-weight:700;font-size:3.6cqw}
+.at-app .bar i{display:block;height:2.4cqw;border-radius:9px;background:#e1def5}
+.at-app .bar u{display:block;height:100%;border-radius:9px;background:#6c63ff}
+.at-app .note{background:#fff7e0;border-radius:4cqw;padding:3cqw;font-size:3.5cqw}
+.at-app .note b{display:block;margin-bottom:1cqw}
+.at-app .btn-at{text-align:center;background:#3d3a9e;color:#fff;border-radius:4cqw;padding:3.4cqw;font-weight:800}
+.at-app .tabs{display:flex;justify-content:space-around;padding:2.6cqw 4% 7cqw;background:#fff;border-top:1px solid #e1def5;font-size:3.1cqw;color:#8a87a8;font-weight:700}
+.at-app .tabs span{display:grid;justify-items:center;gap:.8cqw}
+.at-app .tabs i{width:6cqw;height:6cqw;border-radius:2cqw;background:#e1def5}
+.at-app .tabs .on{color:#3d3a9e}.at-app .tabs .on i{background:#3d3a9e}

@@ -121,6 +121,35 @@ FDC_OFFICE = f'''<div class="fdc-office" aria-hidden="true">
 <div class="cd"><div>Home visit report<em>Ready to sign</em></div><small>Photos attached, filled in from the records</small></div>
 </div></div>'''
 
+
+AT_MARK = '''<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#3d3a9e"/><path d="M10 19 24 12l14 7-14 7z" fill="#ffc94d"/><path d="M16 23v7c0 2.6 3.6 4.6 8 4.6s8-2 8-4.6v-7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><path d="M38 19v8" stroke="#ffc94d" stroke-width="2.6" stroke-linecap="round"/></svg>'''
+def av(t, c): return f'<b class="av" style="background:{c}">{t}</b>'
+AT_ADMIN = f'''<div class="at-admin" aria-hidden="true">
+<div class="sd"><b>{AT_MARK}Araya Tuition</b><span>Today</span><span class="on">Live sessions</span><span>Students</span><span>Lesson plans</span><span>Resources</span><span>Progress reports</span><span>Parents</span></div>
+<div class="mn">
+<div class="hd"><h5>Live sessions</h5><em><i></i>Online now</em></div>
+<div class="grid">
+<div class="tile">{av("JM","#6c63ff")}<span>Maths · Fractions</span><small class="ok">On task</small></div>
+<div class="tile">{av("AK","#ff8a5b")}<span>English · Essay plan</span><small class="ok">On task</small></div>
+<div class="tile hand">{av("SN","#2bb3a3")}<span>Maths · Algebra</span><small>Hand raised</small></div>
+<div class="tile">{av("RT","#e0559a")}<span>Science · Homework</span><small class="ok">On task</small></div>
+<div class="tile idle">{av("LB","#8a8fa8")}<span>English · Reading</span><small>Idle for a while</small></div>
+<div class="tile">{av("HY","#f2a922")}<span>Maths · Times tables</span><small class="ok">On task</small></div>
+</div>
+<div class="row"><div class="cd"><b>Next lesson plan</b><small>Fractions on a number line · slides and worksheet ready</small></div><div class="cd"><b>Reports to send</b><small>Term progress reports drafted for parents</small></div></div>
+</div></div>'''
+AT_PARENT = f'''<div class="at-app" aria-hidden="true">{SB}<div class="pad">
+<small class="k">Parent portal</small>
+<h6>Progress report</h6>
+<div class="kid">{av("JM","#6c63ff")}<div><b>Your child</b><small>Maths and English</small></div></div>
+<div class="bar"><span>Maths</span><i><u style="width:78%"></u></i></div>
+<div class="bar"><span>English</span><i><u style="width:64%;background:#ff8a5b"></u></i></div>
+<div class="bar"><span>Homework</span><i><u style="width:90%;background:#2bb3a3"></u></i></div>
+<div class="note"><b>Tutor's note</b>Great effort with fractions this week. Next we move to decimals.</div>
+<div class="kid"><div><b>Next lesson</b><small>Online, after school · worksheet ready</small></div></div>
+<div class="btn-at">Message the tutor</div>
+</div><div class="tabs at"><span class="on"><i></i>Progress</span><span><i></i>Lessons</span><span><i></i>Messages</span></div></div>'''
+
 def svc_icon(d): return f'<div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">{d}</svg></div>'
 
 CONTACT = f'''<section class="sec" id="contact">
@@ -197,8 +226,8 @@ open(OUT+'index.html','w').write(home)
 
 # ---------------- PROJECTS ----------------
 proj = head('Our projects · Artixsoft',
-  'Projects built by Artixsoft: Get Licence for driving instructors, the FDC Portal for family day care services, and Event Rentals for Brisbane.',
-  'Our projects page of the Artixsoft website. Shows a driving instructor booking app on a laptop and phone, a family day care portal in a browser and tablet, and an event rentals mobile app on three phones, each with a feature list, under a photo header of a studio desk, in charcoal, coral and white bands.') + header('projects') + f'''<main>
+  'Projects built by Artixsoft: Get Licence for driving instructors, the FDC Portal for family day care services, Event Rentals for Brisbane, and Araya Tuition for tutors.',
+  'Our projects page of the Artixsoft website. Shows a driving instructor booking app on a laptop and phone, a family day care portal in a browser and tablet, and an event rentals mobile app on three phones, and a tutoring platform with a live session monitor on a laptop and a parent progress report on a phone, each with a feature list, under a photo header of a studio desk, in charcoal, coral and white bands.') + header('projects') + f'''<main>
 <section class="photo short" style="--img:url(img/studio.jpg)">
   <div class="wrap">
     <div class="copy">
@@ -269,6 +298,26 @@ proj = head('Our projects · Artixsoft',
       <div class="phone" style="left:2%;top:12%;width:31%;rotate:-6deg"><div class="in">{ER_ITEM}</div></div>
       <div class="phone" style="right:2%;top:12%;width:31%;rotate:6deg"><div class="in">{ER_EVENTS}</div></div>
       <div class="phone" style="left:33%;top:0;width:34%;z-index:2"><div class="in">{ER_HOME}</div></div>
+    </div>
+  </div>
+</section>
+<section class="proj white flip" id="araya-tuition" style="background:#f3f2fb">
+  <div class="wrap">
+    <div class="txt">
+      <div class="pbrand"><span class="m">{AT_MARK}</span>Araya Tuition<span class="tag">Online study platform</span></div>
+      <h2>Everything a tutor needs to run their tuition, in one place.</h2>
+      <p>Student records, lesson plans and resources for online and classroom lessons, with an admin dashboard for tutors, a portal for students and a portal for parents.</p>
+      <ul class="feats">
+        <li><span><b>Student records</b> kept together, from enrolment to every lesson.</span></li>
+        <li><span><b>Resources and lesson plans</b> prepared once, used online or in the classroom.</span></li>
+        <li><span><b>Live monitor</b> to see every online session as it happens.</span></li>
+        <li><span><b>Progress reports</b> that parents can read in their own portal.</span></li>
+      </ul>
+    </div>
+    <div class="stage" role="img" aria-label="Araya Tuition admin dashboard on a laptop, with the parent portal on a phone">
+      <div class="laptop" style="left:0;top:8%;width:88%"><div class="scr"><div>{AT_ADMIN}</div></div><div class="base"></div></div>
+      <div class="phone" style="right:0;bottom:0;width:27%"><div class="in">{AT_PARENT}</div></div>
+      {float_("left:4%;bottom:4%","Hand raised","Live online session")}
     </div>
   </div>
 </section>
