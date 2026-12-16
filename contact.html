@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact us · Artixsoft</title>
+<meta name="claude:search" content="Contact page of the Artixsoft website. A photo header, then an enquiry form for name, business, email, phone, what you need and a message, beside a short note on what happens next, in charcoal and coral.">
+<meta name="description" content="Contact Artixsoft. Fill out your details and one of our team will contact you soon.">
+<meta name="theme-color" content="#15131c">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Artixsoft home"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6a3d"/><stop offset="1" stop-color="#ff9a6b"/></linearGradient></defs><rect width="48" height="48" rx="14" fill="url(#lg)"/><path d="M12 36 22.5 11h3L36 36" fill="none" stroke="#15131c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.5 28.5h13" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-dasharray="4 3.2"/></svg><span><b>ARTIX</b>SOFT</span></a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="projects.html">Our projects</a>
+      <a href="index.html#services">Services</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+    </nav>
+    <a class="btn gold-b" href="contact.html">Discuss your project</a>
+  </div>
+</header>
+<main>
+<section class="photo short" style="--img:url(img/hero.jpg)">
+  <div class="wrap">
+    <div class="copy">
+      <span class="pill"><i></i>Contact us</span>
+      <h1>Let's talk about your project.</h1>
+      <p class="lead" style="margin-top:22px">Fill out your details and one of our agents will contact you soon.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap formgrid">
+    <div class="next">
+      <h2>What happens next</h2>
+      <div class="rule"></div>
+      <ol>
+        <li><b>We read your message</b><span>A real person on our Brisbane team reviews every enquiry.</span></li>
+        <li><b>We get in touch</b><span>One of our agents contacts you to learn how your business runs.</span></li>
+        <li><b>You get a plan</b><span>A plain-English plan for your website, system or app, with a price.</span></li>
+      </ol>
+      <p class="abn">Artixsoft · ABN 36 674 284 023<br>Brisbane, Queensland</p>
+    </div>
+    <form class="enq" id="enq" action="contact.php" method="post" novalidate>
+      <div class="two">
+        <label>Your name<input name="name" autocomplete="name" required maxlength="100"></label>
+        <label><span>Business name <em>optional</em></span><input name="business" autocomplete="organization" maxlength="120"></label>
+      </div>
+      <div class="two">
+        <label>Email<input name="email" type="email" autocomplete="email" required maxlength="160"></label>
+        <label><span>Phone <em>optional</em></span><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+      </div>
+      <label>What do you need?<select name="topic" id="topic"><option value="website">A new website</option><option value="portal">A business portal or system</option><option value="automation">Workflows and automation</option><option value="app">A mobile app</option><option value="fdc-demo">An FDC Portal demo</option><option value="other">Something else</option></select></label>
+      <label>Tell us about it<textarea name="message" rows="6" required maxlength="4000" placeholder="What does your business do, and what would you like to fix or build?"></textarea></label>
+      <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+      <button class="btn gold-b" type="submit">Send enquiry</button>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+</main>
+<script>{
+const f=document.getElementById('enq'),m=document.getElementById('msg'),t=document.getElementById('topic');
+const h=location.hash.slice(1);if([...t.options].some(o=>o.value===h))t.value=h;
+f.addEventListener('submit',async e=>{
+  e.preventDefault();m.className='msg';
+  for(const el of f.querySelectorAll('[required]'))if(!el.value.trim()||(el.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value))){m.textContent='Please fill in your name, a valid email and a short message.';m.classList.add('bad');el.focus();return}
+  if(!/(^|\.)artixsoft\.com$/.test(location.hostname)){m.textContent='This is a preview, so nothing was sent. On artixsoft.com this form sends your enquiry to our team.';m.classList.add('info');return}
+  const b=f.querySelector('button');b.disabled=true;b.textContent='Sending…';
+  try{const r=await fetch('contact.php',{method:'POST',body:new FormData(f)});const j=await r.json();
+    if(j.ok){f.reset();m.textContent='Thank you. One of our agents will contact you soon.';m.classList.add('ok')}
+    else{m.textContent=j.error||'Sorry, something went wrong. Please try again.';m.classList.add('bad')}}
+  catch{m.textContent='Sorry, something went wrong. Please try again.';m.classList.add('bad')}
+  b.disabled=false;b.textContent='Send enquiry';
+});
+}</script>
+<footer>
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Artixsoft home"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6a3d"/><stop offset="1" stop-color="#ff9a6b"/></linearGradient></defs><rect width="48" height="48" rx="14" fill="url(#lg)"/><path d="M12 36 22.5 11h3L36 36" fill="none" stroke="#15131c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.5 28.5h13" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-dasharray="4 3.2"/></svg><span><b>ARTIX</b>SOFT</span></a>
+    <nav aria-label="Footer"><a href="projects.html">Our projects</a><a href="index.html#services">Services</a><a href="contact.html">Contact</a></nav>
+    <span>© <span class="yr">2026</span> Artixsoft · ABN 36 674 284 023 · Brisbane, Queensland</span>
+  </div>
+</footer>
+<script>{for(const e of document.querySelectorAll('.yr'))e.textContent=new Date().getFullYear();
+const fit=()=>{for(const v of document.querySelectorAll('.browser .view')){const f=v.querySelector('iframe');if(f)f.style.transform='scale('+v.clientWidth/1280+')'}};
+fit();const ro=new ResizeObserver(fit);for(const v of document.querySelectorAll('.browser .view'))ro.observe(v)}</script>
+</body>
+</html>
