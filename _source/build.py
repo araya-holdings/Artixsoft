@@ -150,7 +150,44 @@ AT_PARENT = f'''<div class="at-app" aria-hidden="true">{SB}<div class="pad">
 <div class="btn-at">Message the tutor</div>
 </div><div class="tabs at"><span class="on"><i></i>Progress</span><span><i></i>Lessons</span><span><i></i>Messages</span></div></div>'''
 
+WS_MARK = '<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#15131c"/><path d="M10 21 24 13l14 8v15H10z" fill="none" stroke="#ff6a3d" stroke-width="3" stroke-linejoin="round"/><path d="M17 36v-9h14v9M17 31h14" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>'
 def svc_icon(d): return f'<div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">{d}</svg></div>'
+# ---- Stock and Sales illustrated mocks (simplified, colourful; drawn in HTML, not screenshots) ----
+def wsic(d, c): return f'<span class="mk" style="background:{c}"><svg viewBox="0 0 24 24" aria-hidden="true">{d}</svg></span>'
+IC_WH = '<path d="M3 10 12 4l9 6v10H3z"/><path d="M7 20v-6h10v6M7 17h10"/>'
+IC_SHOP = '<path d="M4 9h16l-1.5-4h-13z"/><path d="M5 9v11h14V9M9 20v-6h6v6"/>'
+IC_CART = '<circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2.5l2.2 11h10.6L20.5 8H7"/>'
+IC_INV = '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>'
+IC_CHART = '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'
+IC_PHONE = '<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18.5h2"/>'
+IC_TRUCK = '<path d="M2 6h11v10H2zM13 10h4l4 4v2h-8"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>'
+COL = {'wh':'#3d6bff','shop':'#ff6a3d','cust':'#12a568','acc':'#8b5cf6','own':'#f2a516'}
+
+WS_DASH = f'''<div class="wsd" aria-hidden="true">
+<div class="sd"><b>Stock &amp; Sales</b><span class="on">Today</span><span>Stock</span><span>Transfers</span><span>Tills</span><span>Orders</span><span>Invoices</span></div>
+<div class="mn"><h5>Good morning. Here's today.</h5>
+<div class="kp"><div style="--c:#ff6a3d">$414.95<small>Takings</small></div><div style="--c:#12a568">$210<small>Gross margin</small></div><div style="--c:#3d6bff">3<small>Orders to ship</small></div><div style="--c:#f2a516">2<small>Low on stock</small></div></div>
+<div class="row"><div class="cd"><b>Sales by site</b>
+<div class="br"><span>Shop 1</span><i><u style="width:100%;background:#ff6a3d"></u></i><em>$242</em></div>
+<div class="br"><span>Warehouse</span><i><u style="width:66%;background:#3d6bff"></u></i><em>$159</em></div>
+<div class="br"><span>Shop 2</span><i><u style="width:26%;background:#8b5cf6"></u></i><em>$62</em></div></div>
+<div class="cd"><b>Waiting for you</b><p><i style="background:#3d6bff"></i>1 transfer to approve</p><p><i style="background:#f2a516"></i>2 till counts to check</p><p><i style="background:#12a568"></i>1 order to pick</p></div></div>
+</div></div>'''
+
+WS_TILL = f'''<div class="wst" aria-hidden="true"><div class="hd">Shop 1 · Till<em>Open</em></div><div class="bd">
+<div class="scan">Scan a barcode</div>
+<div class="it"><i style="background:#c2562e"></i><span>Berbere spice blend<small>4 × $8.95</small></span><b>$35.80</b></div>
+<div class="it"><i style="background:#5b3a29"></i><span>Coffee pot<small>1 × $69.95</small></span><b>$69.95</b></div>
+<div class="of"><span>$10 off over $100</span><b>−$10.00</b></div>
+<div class="tot"><span>Total</span><b>$95.75</b></div>
+<div class="pay"><span style="background:#12a568">Cash</span><span style="background:#3d6bff">Card</span></div>
+</div></div>'''
+
+WS_ORDERS = f'''<div class="wso" aria-hidden="true"><div class="hd">Order desk<em>Warehouse</em></div><div class="cols">
+<div><h6 style="--c:#3d6bff">New <b>1</b></h6><p>Kaffa Catering<small>16 items · 2 on backorder</small></p></div>
+<div><h6 style="--c:#f2a516">Picking <b>2</b></h6><p>Tana Catering<small>36 items</small></p><p>Axum Cafe<small>24 items · pick-up</small></p></div>
+<div><h6 style="--c:#12a568">Shipped <b>3</b></h6><p>Abay Imports<small>Own driver</small></p><p>Harar Grocers<small>Courier</small></p></div>
+</div></div>'''
 
 CONTACT = f'''<section class="sec" id="contact">
   <div class="wrap">
@@ -226,8 +263,8 @@ open(OUT+'index.html','w').write(home)
 
 # ---------------- PROJECTS ----------------
 proj = head('Our projects · Artixsoft',
-  'Projects built by Artixsoft: Get Licence for driving instructors, the FDC Portal for family day care services, Event Rentals for Brisbane, and Araya Tuition for tutors.',
-  'Our projects page of the Artixsoft website. Shows a driving instructor booking app on a laptop and phone, a family day care portal in a browser and tablet, and an event rentals mobile app on three phones, and a tutoring platform with a live session monitor on a laptop and a parent progress report on a phone, each with a feature list, under a photo header of a studio desk, in charcoal, coral and white bands.') + header('projects') + f'''<main>
+  'Projects built by Artixsoft: Get Licence for driving instructors, the FDC Portal for family day care services, a stock and sales system for warehouses and shops, Event Rentals for Brisbane, and Araya Tuition for tutors.',
+  'Our projects page of the Artixsoft website. Shows a driving instructor booking app on a laptop and phone, a family day care portal in a browser and tablet, and an event rentals mobile app on three phones, a tutoring platform with a live session monitor on a laptop and a parent progress report on a phone, and a warehouse and shop stock system with its dashboard on a laptop and till on a tablet, each with a feature list, under a photo header of a studio desk, in charcoal, coral and white bands.') + header('projects') + f'''<main>
 <section class="photo short" style="--img:url(img/studio.jpg)">
   <div class="wrap">
     <div class="copy">
@@ -321,6 +358,28 @@ proj = head('Our projects · Artixsoft',
     </div>
   </div>
 </section>
+<section class="proj dark" id="stock-and-sales">
+  <div class="wrap">
+    <div class="txt">
+      <div class="pbrand"><span class="m">{WS_MARK}</span>Stock and sales<span class="tag">Warehouse, shops and customer app</span></div>
+      <h2>One system for a warehouse, two shops and their customers.</h2>
+      <p>Stock control, shop tills, a shopping app for customers and Xero invoicing, all on one stock ledger, and every screen works on a phone. Piloted by an importer with a central warehouse and two shops.</p>
+      <ul class="feats">
+        <li><span><b>Every unit tracked</b> through receipts, transfers, sales and counts.</span></li>
+        <li><span><b>Fast barcode tills</b> with automatic offers and approved discounts.</span></li>
+        <li><span><b>Customers shop in a mobile app,</b> retail and trade, for pick-up or delivery.</span></li>
+        <li><span><b>Invoices sent to Xero</b> exactly once, with reconciliation.</span></li>
+      </ul>
+      <a class="btn gold-b" href="stock-and-sales.html">See the system</a>
+    </div>
+    <div class="stage" style="aspect-ratio:1.22" role="img" aria-label="Owner dashboard on a laptop and the shop till on a tablet">
+      <div class="laptop" style="left:0;top:4%;width:88%"><div class="scr"><div>{WS_DASH}</div></div><div class="base"></div></div>
+      <div class="tablet port" style="right:0;bottom:0;width:33%"><div class="in">{WS_TILL}</div></div>
+      {float_("left:2%;bottom:6%","Sale complete","Shop 1 till")}
+    </div>
+  </div>
+</section>
+
 {CONTACT.replace('Ready to upgrade your digital operations?','Want something like this for your business?')}
 </main>
 ''' + FOOTER
@@ -385,6 +444,197 @@ fdc = head('FDC Portal · Family day care software by Artixsoft',
 </main>
 ''' + FOOTER
 open(OUT+'fdc-portal.html','w').write(fdc)
+
+APP_SB = '<div class="sb"><span>9:41</span><span>●●● ▮</span></div>'
+def app_tabs(on): return '<div class="tabs">' + ''.join(f'<span class="{"on" if i==on else ""}"><i></i>{t}</span>' for i,t in enumerate(["Shop","Cart","Orders","Account"])) + '</div>'
+APP_CAT = f"""<div class="ws-app" aria-hidden="true">{APP_SB}<div class="hd"><b>Shop</b><small>Shop 1 · open until 6 pm</small></div><div class="pad">
+<div class="search">Search products</div>
+<div class="chips"><span class="on">Spices</span><span>Kitchen</span><span>Beauty</span></div>
+<div class="item"><i style="background:#c2562e"></i><div>Berbere spice blend 50 g<small>$4.95 · in stock at Shop 1</small></div><em>+</em></div>
+<div class="item"><i style="background:#5b3a29"></i><div>Injera serving tray<small>$47.95 · in stock</small></div><em>+</em></div>
+<div class="item"><i style="background:#e7c873"></i><div>Shea butter 100 g<small>$23.95 · Shop 2</small></div><em>+</em></div>
+<div class="item"><i style="background:#8a2f45"></i><div>Satin sleep bonnet<small><b class="sale">20% off</b> $11.96 · was $14.95</small></div><em>+</em></div>
+</div>{app_tabs(0)}</div>"""
+APP_CART = f"""<div class="ws-app" aria-hidden="true">{APP_SB}<div class="hd"><b>Your cart</b><small>3 items</small></div><div class="pad">
+<div class="line">Berbere spice blend × 2<b>$9.90</b></div>
+<div class="line">Injera serving tray × 1<b>$47.95</b></div>
+<div class="line">Satin sleep bonnet × 1<b>$11.96</b></div>
+<div class="opt"><span class="on">Pick up at Shop 1<small>Ready in 1 hour</small></span><span>Deliver<small>Tomorrow</small></span></div>
+<div class="tot">Total inc GST<b>$69.80</b></div>
+<div class="btn-app">Pay $69.80</div>
+</div>{app_tabs(1)}</div>"""
+APP_TRACK = f"""<div class="ws-app" aria-hidden="true">{APP_SB}<div class="hd"><b>Order R-1042</b><small>Pick up at Shop 1</small></div><div class="pad">
+<div class="tl"><span class="d">Paid<small>Receipt sent to your phone</small></span><span class="d">Packed<small>From Shop 1's shelves</small></span><span class="d">Ready to collect<small>Show this screen at the counter</small></span><span>Collected<small>Today, by 6 pm</small></span></div>
+<div class="inv"><b>Collection code 4 8 1 7</b><small>Shop 1 · 12 Example Street</small></div>
+<div class="btn-app ghost">Buy these again</div>
+</div>{app_tabs(2)}</div>"""
+
+
+TOUR_JS = """<script>{const t=document.querySelector('.tour');if(t){const img=t.querySelector('#tour-img'),im=t.querySelector('#tour-img-m'),nm=t.querySelector('#tour-name'),bs=[...t.querySelectorAll('[role=tab]')];
+const pick=b=>{for(const x of bs)x.setAttribute('aria-selected',x===b);img.src='img/tour-'+b.dataset.k+'.png';img.alt='The '+b.textContent+' screen on a computer, with demo data';im.src='img/tour-'+b.dataset.k+'-m.png';im.alt='The '+b.textContent+' screen on a phone, with demo data';nm.textContent=b.textContent;};
+bs.forEach((b,i)=>{b.onclick=()=>pick(b);b.onkeydown=e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const n=bs[(i+d+bs.length)%bs.length];n.focus();pick(n);}};});}}</script>
+"""
+
+# ---------------- STOCK AND SALES (warehouse, shops, customer app) ----------------
+def feats(items):
+    return '<ul class="feats">' + ''.join(f'<li><span><b>{b}</b> {t}</span></li>' for b,t in items) + '</ul>'
+def brand(icon, color, name, tag):
+    return f'<div class="pbrand">{wsic(icon, color)}{name}<span class="tag">{tag}</span></div>'
+
+FLOW_STOCK = '''<div class="flowcard" role="img" aria-label="Stock moving from the warehouse to Shop 1, and a refused transfer to Shop 2">
+<div class="fl"><div class="nd" style="--c:#3d6bff"><b>Warehouse</b><small>120 in stock</small></div><div class="ar"><span>10 in transit</span></div><div class="nd" style="--c:#ff6a3d"><b>Shop 1</b><small>Kitchen, spices, hair</small></div></div>
+<div class="ok"><i></i><span><b>Spice blend × 10</b> approved, oldest stock first</span></div>
+<div class="no"><i></i><span><b>Hair extensions → Shop 2</b> refused: Shop 2 only sells perfume and cosmetics</span></div>
+<div class="led"><b>Ledger</b><p><span>Receipt</span><em class="p">+30</em></p><p><span>Transfer out</span><em class="m">−10</em></p><p><span>Sale, Shop 1</span><em class="m">−2</em></p></div>
+</div>'''
+
+FLOW_INV = '''<div class="flowcard tl" role="img" aria-label="An invoice sent to Xero, timing out, retried and matched once">
+<p style="--c:#3d6bff"><b>Order shipped</b><small>Invoice created at the same moment</small></p>
+<p style="--c:#8b5cf6"><b>Sent to Xero</b><small>With its own one-time key</small></p>
+<p style="--c:#f2a516"><b>No reply from Xero</b><small>Tries again in 1, 2, 4, 8, 16 minutes</small></p>
+<p style="--c:#12a568"><b>Matched in Xero</b><small>One invoice, never two</small></p>
+</div>'''
+
+CLOSE_CARD = '''<div class="flowcard close" role="img" aria-label="End of day count for a register, 50 cents short">
+<h5>Shop 2 · end of day</h5>
+<div class="nums"><div><small>Counted</small><b>$194.45</b></div><div><small>Expected</small><b>$194.95</b></div><div class="v"><small>Difference</small><b>−$0.50</b></div></div>
+<p>The cashier counts first, then sees what was expected.</p>
+<div class="pr"><b>Perfume Crazy Sale</b><small>48 hours · Shop 2 · max 2 per sale</small><em>Running</em></div>
+</div>'''
+
+ws = head('Stock and sales system for warehouses and shops · Artixsoft',
+  'A stock, point of sale and customer ordering app system: one warehouse, several shops, a mobile app for customers and Xero accounting, all on one stock ledger.',
+  'Product page for a warehouse, shop and customer ordering app system. Dark hero with a colourful dashboard on a laptop and a till on a tablet, three colour-coded user groups, five coloured workflow steps, a customer app on three phones, and simple illustrated cards for stock, tills, orders, Xero invoicing and end-of-day reports, in charcoal, coral, blue, green and violet.') + header('projects') + f"""<main class="ws">
+<section class="proj dark ws-hero">
+  <div class="wrap">
+    <div class="txt">
+      <span class="pill"><i></i>Warehouse, shops and customer app</span>
+      <h1 style="margin-top:22px">Stock, tills and customer orders in <span class="gold">one system.</span></h1>
+      <p class="lead" style="margin-top:22px">Your warehouse, your shops and your customers' phones, all working from the same stock.</p>
+      <div class="cta">
+        <a class="btn gold-b" href="contact.html#portal">Ask for a demo</a>
+        <a class="btn line" href="#how">See how it works</a>
+      </div>
+    </div>
+    <div class="stage" style="aspect-ratio:1.22" role="img" aria-label="Dashboard on a laptop and the shop till on a tablet">
+      <div class="laptop" style="left:0;top:4%;width:88%"><div class="scr"><div>{WS_DASH}</div></div><div class="base"></div></div>
+      <div class="tablet port" style="right:0;bottom:0;width:33%"><div class="in">{WS_TILL}</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="features">
+  <div class="wrap">
+    <div class="head center">
+      <h2>One system, three kinds of user</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="who">
+      <article style="--c:#3d6bff"><div class="ic"><svg viewBox="0 0 24 24">{IC_WH}</svg></div><h3>Warehouse</h3><ul><li>Book in deliveries</li><li>Send stock to shops</li><li>Pick and ship orders</li></ul></article>
+      <article style="--c:#ff6a3d"><div class="ic"><svg viewBox="0 0 24 24">{IC_SHOP}</svg></div><h3>Shops</h3><ul><li>Sell with a fast till</li><li>Ask for more stock</li><li>Close the day in minutes</li></ul></article>
+      <article style="--c:#12a568"><div class="ic"><svg viewBox="0 0 24 24">{IC_PHONE}</svg></div><h3>Customers</h3><ul><li>Shop from their phone</li><li>Pick up or get delivery</li><li>Track every order</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark" id="how">
+  <div class="wrap">
+    <div class="head">
+      <h2>How it works</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="steps five">
+      <div><h3>Receive</h3><p>Deliveries are booked in at the warehouse.</p></div>
+      <div><h3>Transfer</h3><p>Shops get the stock they ask for.</p></div>
+      <div><h3>Sell</h3><p>Shops sell at the till, cash or card.</p></div>
+      <div><h3>Order</h3><p>Customers order in the app.</p></div>
+      <div><h3>Invoice</h3><p>Invoices go to Xero by themselves.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="proj" id="app" style="background:#e9f8f0">
+  <div class="wrap">
+    <div class="txt">
+      {brand(IC_PHONE, COL['cust'], 'Customer app', 'iPhone and Android')}
+      <h2>A shopping app for your customers.</h2>
+      {feats([("Live stock","from both shops, so they never order what's gone."),("Pick up in store","or get it delivered."),("Trade customers","see their own prices and order by the box.")])}
+    </div>
+    <div class="stage" style="aspect-ratio:1.25" role="img" aria-label="The customer shopping app on three phones: products, cart and order tracking">
+      <div class="phone" style="left:2%;top:12%;width:31%;rotate:-6deg"><div class="in">{APP_CART}</div></div>
+      <div class="phone" style="right:2%;top:12%;width:31%;rotate:6deg"><div class="in">{APP_TRACK}</div></div>
+      <div class="phone" style="left:33%;top:0;width:34%;z-index:2"><div class="in">{APP_CAT}</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="proj flip" id="stock" style="background:#edf2ff">
+  <div class="wrap">
+    <div class="txt">
+      {brand(IC_WH, COL['wh'], 'Stock control', 'Warehouse and shops')}
+      <h2>Always know what's where.</h2>
+      {feats([("Every move is recorded,","with who did it and why."),("Shops only get what they sell:","the rest is refused."),("Oldest stock goes first,","so less goes to waste.")])}
+    </div>
+    {FLOW_STOCK}
+  </div>
+</section>
+
+<section class="proj" id="tills" style="background:#fff1ea">
+  <div class="wrap">
+    <div class="txt">
+      {brand(IC_SHOP, COL['shop'], 'Shop till', 'Tablet or desktop')}
+      <h2>A till anyone can use.</h2>
+      {feats([("Scan and pay,","cash or card."),("Offers apply themselves,","no codes to remember."),("Big discounts","need a supervisor's OK.")])}
+    </div>
+    <div class="stage" style="aspect-ratio:1.25" role="img" aria-label="The shop till on a tablet">
+      <div class="tablet port" style="left:28%;top:0;width:44%"><div class="in">{WS_TILL}</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="proj flip" id="orders" style="background:#f3efff">
+  <div class="wrap">
+    <div class="txt">
+      {brand(IC_INV, COL['acc'], 'Orders and invoices', 'Xero')}
+      <h2>From order to invoice, without the typing.</h2>
+      {feats([("Orders arrive at one desk,","ready to pick."),("Your own driver for local deliveries,","a courier for interstate."),("Each invoice reaches Xero","exactly once.")])}
+    </div>
+    <div class="stage ord" style="aspect-ratio:1.2" role="img" aria-label="The warehouse order desk on a tablet, with the steps an invoice takes to Xero">
+      <div class="tablet" style="left:0;top:0;width:74%"><div class="in">{WS_ORDERS}</div></div>
+      <div class="fw" style="position:absolute;right:0;bottom:0;width:52%">{FLOW_INV}</div>
+    </div>
+  </div>
+</section>
+
+<section class="proj white" id="owner">
+  <div class="wrap">
+    <div class="txt">
+      {brand(IC_CHART, COL['own'], 'For the owner', 'Reports')}
+      <h2>See the whole business at a glance.</h2>
+      {feats([("Daily takings and margin","for every site."),("End-of-day counts","with any difference flagged."),("Sales and promotions","you can plan ahead.")])}
+    </div>
+    {CLOSE_CARD}
+  </div>
+</section>
+<section class="sec" id="tour">
+  <div class="wrap">
+    <div class="head center">
+      <h2>Take the tour</h2>
+      <div class="rule"></div>
+      <p class="lead center">Every screen in the system, on a computer and on a phone. Pick a tab.</p>
+    </div>
+    <div class="tour">
+      <div class="tabs" role="tablist" aria-label="Screens"><button type="button" role="tab" id="t-dashboard" aria-controls="tour-view" aria-selected="true" data-k="dashboard">Dashboard</button><button type="button" role="tab" id="t-till" aria-controls="tour-view" aria-selected="false" data-k="till">Till</button><button type="button" role="tab" id="t-sessions" aria-controls="tour-view" aria-selected="false" data-k="sessions">Sessions</button><button type="button" role="tab" id="t-promotions" aria-controls="tour-view" aria-selected="false" data-k="promotions">Promotions</button><button type="button" role="tab" id="t-orders" aria-controls="tour-view" aria-selected="false" data-k="orders">B2B orders</button><button type="button" role="tab" id="t-stock" aria-controls="tour-view" aria-selected="false" data-k="stock">Stock</button><button type="button" role="tab" id="t-replenishment" aria-controls="tour-view" aria-selected="false" data-k="replenishment">Replenishment</button><button type="button" role="tab" id="t-transfers" aria-controls="tour-view" aria-selected="false" data-k="transfers">Transfers</button><button type="button" role="tab" id="t-receipts" aria-controls="tour-view" aria-selected="false" data-k="receipts">Receipts</button><button type="button" role="tab" id="t-stocktakes" aria-controls="tour-view" aria-selected="false" data-k="stocktakes">Stocktakes</button><button type="button" role="tab" id="t-ledger" aria-controls="tour-view" aria-selected="false" data-k="ledger">Ledger</button><button type="button" role="tab" id="t-expiring" aria-controls="tour-view" aria-selected="false" data-k="expiring">Expiring soon</button><button type="button" role="tab" id="t-products" aria-controls="tour-view" aria-selected="false" data-k="products">Products</button><button type="button" role="tab" id="t-xero" aria-controls="tour-view" aria-selected="false" data-k="xero">Xero</button><button type="button" role="tab" id="t-users" aria-controls="tour-view" aria-selected="false" data-k="users">Users</button><button type="button" role="tab" id="t-audit" aria-controls="tour-view" aria-selected="false" data-k="audit">Audit log</button><button type="button" role="tab" id="t-portal" aria-controls="tour-view" aria-selected="false" data-k="portal">Customer portal</button></div>
+      <div class="tview" id="tour-view" role="tabpanel"><div class="browser"><div class="bar"><i></i><i></i><i></i><span id="tour-name">Dashboard</span></div><div class="view"><img id="tour-img" src="img/tour-dashboard.png" alt="The Dashboard screen on a computer, with demo data" width="1280" height="860"></div></div><figure class="tphone"><div class="phone"><div class="in"><img id="tour-img-m" src="img/tour-dashboard-m.png" alt="The Dashboard screen on a phone, with demo data" width="520" height="1125"></div></div><figcaption>On a phone</figcaption></figure></div>
+      <p class="note">Real screens with demo data. Every screen works on a computer, a tablet and a phone.</p>
+    </div>
+  </div>
+</section>
+{CONTACT.replace('Ready to upgrade your digital operations?','Running a warehouse, shops or a wholesale business?').replace("Tell us about your business and the workflow that eats your week. We'll come back with a plain-English plan.","See the system with your own products, sites and customers.").replace('href="contact.html">Contact us','href="contact.html#portal">Ask for a demo')}
+</main>
+""" + FOOTER.replace("</body>", TOUR_JS + "</body>")
+open(OUT+'stock-and-sales.html','w').write(ws)
+
 open(OUT+'img/favicon.svg','w').write(LOGO.replace(' aria-hidden="true"',' xmlns="http://www.w3.org/2000/svg"'))
 print('ok')
 
