@@ -334,3 +334,35 @@ footer .logo{font-size:17px}footer .logo svg{width:32px;height:32px}
 .steps.five{grid-template-columns:repeat(5,minmax(0,1fr))}
 @media(max-width:1100px){.steps.five{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.steps.five{grid-template-columns:1fr}}
+/* customer app mock (container units of the phone screen) */
+.ws-app{position:absolute;inset:0;background:#f5f4f1;color:#16213a;font-family:Manrope,system-ui,sans-serif;font-size:4cqw;line-height:1.35;display:flex;flex-direction:column}
+.ws-app .sb{display:flex;justify-content:space-between;padding:6% 8% 2%;font-weight:700;font-size:3.8cqw;background:#1b2d4f;color:#fff}
+.ws-app .hd{background:#1b2d4f;color:#fff;padding:1cqw 6cqw 5cqw}
+.ws-app .hd b{display:block;font-family:Sora,system-ui,sans-serif;font-size:6.4cqw;letter-spacing:-.02em}
+.ws-app .hd small{color:#c6d0e4;font-size:3.4cqw}
+.ws-app .pad{padding:4cqw 5cqw 0;flex:1;overflow:hidden;display:grid;gap:2.6cqw;align-content:start}
+.ws-app .search{background:#fff;border:1px solid #e3e0d9;border-radius:3.4cqw;padding:2.8cqw 3.6cqw;color:#8a8478}
+.ws-app .chips{display:flex;gap:2cqw}
+.ws-app .chips span{background:#fff;border:1px solid #e3e0d9;border-radius:99px;padding:1cqw 3cqw;font-weight:700;font-size:3.4cqw}
+.ws-app .chips .on{background:#1b2d4f;color:#fff;border-color:#1b2d4f}
+.ws-app .item{display:flex;align-items:center;gap:3cqw;background:#fff;border-radius:3.4cqw;padding:2.6cqw 3cqw;font-weight:700;font-size:3.7cqw}
+.ws-app .item i{width:10cqw;height:10cqw;border-radius:2.6cqw;flex:none}
+.ws-app .item div{flex:1}.ws-app .item small{display:block;color:#5f6b80;font-weight:600;font-size:3.1cqw}
+.ws-app .item em{font-style:normal;width:7cqw;height:7cqw;border-radius:50%;background:#ff6a3d;color:#15131c;display:grid;place-items:center;font-weight:800}
+.ws-app .line,.ws-app .tot{display:flex;justify-content:space-between;gap:2cqw;background:#fff;border-radius:3cqw;padding:2.6cqw 3cqw;font-weight:600;font-size:3.5cqw}
+.ws-app .tot{background:none;padding:1cqw 1cqw;font-size:4.2cqw;font-weight:800}
+.ws-app .warn{background:#fff3d6;border-radius:3cqw;padding:2.6cqw 3cqw;font-size:3.3cqw;color:#6b4a00}
+.ws-app .warn b{display:block;font-size:3.7cqw}
+.ws-app .btn-app{text-align:center;background:#ff6a3d;color:#15131c;border-radius:3.4cqw;padding:3.2cqw;font-weight:800}
+.ws-app .btn-app.ghost{background:#fff;border:2px solid #1b2d4f;color:#1b2d4f}
+.ws-app .tl{display:grid;gap:3cqw;background:#fff;border-radius:3.4cqw;padding:3.6cqw}
+.ws-app .tl span{position:relative;padding-left:7cqw;font-weight:800;font-size:3.7cqw;color:#8a8478}
+.ws-app .tl span::before{content:"";position:absolute;left:0;top:.6cqw;width:4cqw;height:4cqw;border-radius:50%;border:.8cqw solid #d9d5cc;box-sizing:border-box}
+.ws-app .tl .d{color:#16213a}.ws-app .tl .d::before{background:#ff6a3d;border-color:#ff6a3d}
+.ws-app .tl small{display:block;font-weight:600;color:#5f6b80;font-size:3.1cqw}
+.ws-app .inv{background:#e8eef9;border-radius:3cqw;padding:2.8cqw 3cqw;font-size:3.6cqw}
+.ws-app .inv b{display:block}.ws-app .inv small{color:#44506a}
+.ws-app .tabs{display:flex;justify-content:space-around;padding:2.6cqw 4% 7cqw;background:#fff;border-top:1px solid #e3e0d9;font-size:3.1cqw;color:#8a8478;font-weight:700}
+.ws-app .tabs span{display:grid;justify-items:center;gap:.8cqw}
+.ws-app .tabs i{width:6cqw;height:6cqw;border-radius:2cqw;background:#e3e0d9}
+.ws-app .tabs .on{color:#1b2d4f}.ws-app .tabs .on i{background:#ff6a3d}

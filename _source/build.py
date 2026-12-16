@@ -325,16 +325,16 @@ proj = head('Our projects · Artixsoft',
 <section class="proj dark" id="stock-and-sales">
   <div class="wrap">
     <div class="txt">
-      <div class="pbrand"><span class="m">{WS_MARK}</span>Stock and sales<span class="tag">Warehouse, shops and trade orders</span></div>
+      <div class="pbrand"><span class="m">{WS_MARK}</span>Stock and sales<span class="tag">Warehouse, shops and customer app</span></div>
       <h2>One system for a warehouse, two shops and wholesale customers.</h2>
-      <p>Stock control, shop tills, an online ordering portal for trade customers and Xero invoicing, all on one stock ledger. Built for DeAfrique.</p>
+      <p>Stock control, shop tills, a mobile ordering app for customers and Xero invoicing, all on one stock ledger. Piloted by an importer with a central warehouse and two shops.</p>
       <ul class="feats">
         <li><span><b>Every unit tracked</b> through receipts, transfers, sales and counts.</span></li>
         <li><span><b>Fast barcode tills</b> with automatic offers and approved discounts.</span></li>
-        <li><span><b>Trade customers order online</b> at their own prices, with backorders.</span></li>
+        <li><span><b>Customers order in a mobile app</b> at their own prices, with backorders.</span></li>
         <li><span><b>Invoices sent to Xero</b> exactly once, with reconciliation.</span></li>
       </ul>
-      <a class="btn gold-b" href="stock-and-sales.html">See the case study</a>
+      <a class="btn gold-b" href="stock-and-sales.html">See the system</a>
     </div>
     <div class="stage" style="aspect-ratio:1.22" role="img" aria-label="Owner dashboard on a laptop and the shop till on a tablet">
       <div class="laptop" style="left:0;top:4%;width:88%"><div class="scr"><div><img src="img/ws-dashboard.png" alt=""></div></div><div class="base"></div></div>
@@ -416,17 +416,41 @@ def tab_port(src, style):
 def feats(items):
     return '<ul class="feats">' + ''.join(f'<li><span><b>{b}</b> {t}</span></li>' for b,t in items) + '</ul>'
 
+APP_SB = '<div class="sb"><span>9:41</span><span>●●● ▮</span></div>'
+def app_tabs(on): return '<div class="tabs">' + ''.join(f'<span class="{"on" if i==on else ""}"><i></i>{t}</span>' for i,t in enumerate(["Shop","Cart","Orders","Account"])) + '</div>'
+APP_CAT = f"""<div class="ws-app" aria-hidden="true">{APP_SB}<div class="hd"><b>Kaffa Catering</b><small>Bronze pricing · prices exclude GST</small></div><div class="pad">
+<div class="search">Search products</div>
+<div class="chips"><span class="on">Spices</span><span>Kitchen</span><span>Coffee</span></div>
+<div class="item"><i style="background:#c2562e"></i><div>Berbere spice blend 1 kg<small>Your price $41.20 · was $46.50</small></div><em>+</em></div>
+<div class="item"><i style="background:#8a2f45"></i><div>Dried hibiscus 5 kg<small>Your price $83.48</small></div><em>+</em></div>
+<div class="item"><i style="background:#5b3a29"></i><div>Injera serving tray<small>Contract price $30.50</small></div><em>+</em></div>
+<div class="item"><i style="background:#3f6b3a"></i><div>Coffee ceremony set<small>12+ save 5%</small></div><em>+</em></div>
+</div>{app_tabs(0)}</div>"""
+APP_CART = f"""<div class="ws-app" aria-hidden="true">{APP_SB}<div class="hd"><b>Your cart</b><small>3 items · delivery Thursday</small></div><div class="pad">
+<div class="line">Injera serving tray × 4<b>$122.00</b></div>
+<div class="line">Injera tray, red × 4<b>$122.00</b></div>
+<div class="line">Dried hibiscus 5 kg × 8<b>$667.84</b></div>
+<div class="warn"><b>6 now, 2 on backorder</b>The rest ships when stock arrives. Nothing is invoiced until it ships.</div>
+<div class="tot">Total inc GST<b>$936.25</b></div>
+<div class="btn-app">Place order</div>
+</div>{app_tabs(1)}</div>"""
+APP_TRACK = f"""<div class="ws-app" aria-hidden="true">{APP_SB}<div class="hd"><b>Order ORD-000006</b><small>Our driver · local delivery</small></div><div class="pad">
+<div class="tl"><span class="d">Submitted<small>At the prices you saw</small></span><span class="d">Approved<small>Stock reserved for you</small></span><span class="d">Dispatched<small>14 of 16 units</small></span><span>Delivered<small>Today, by 3 pm</small></span></div>
+<div class="inv"><b>Invoice INV-000004</b><small>$769.30 · in Xero · unpaid</small></div>
+<div class="btn-app ghost">Reorder these items</div>
+</div>{app_tabs(2)}</div>"""
+
 ws = head('Stock and sales system for warehouses and shops · Artixsoft',
-  'A stock, point of sale and wholesale ordering system by Artixsoft: one warehouse, several shops, an online portal for trade customers and Xero accounting, all on one stock ledger.',
-  'Case study page for a warehouse, shop and wholesale ordering system built by Artixsoft for DeAfrique. Dark hero with the owner dashboard on a laptop and the shop till on a tablet, who it is for, a five-step workflow, then feature bands with real screens in browser and tablet mockups, in charcoal, coral and white.') + header('projects') + f"""<main class="ws">
+  'A stock, point of sale and customer ordering app system: one warehouse, several shops, a mobile app for customers and Xero accounting, all on one stock ledger.',
+  'Product page for a warehouse, shop and customer ordering app system. Dark hero with the owner dashboard on a laptop and the shop till on a tablet, who it is for, a five-step workflow, then a customer ordering app on three phones and feature bands with real screens in browser and tablet mockups, in charcoal, coral and white.') + header('projects') + f"""<main class="ws">
 <section class="proj dark ws-hero">
   <div class="wrap">
     <div class="txt">
-      <span class="pill"><i></i>Case study · Warehouse, shops and trade orders</span>
+      <span class="pill"><i></i>Warehouse, shops and customer app</span>
       <h1 style="margin-top:22px">Stock, tills and wholesale orders in <span class="gold">one system.</span></h1>
-      <p class="lead" style="margin-top:22px">We built DeAfrique a single system for its central warehouse, two shops and trade customers: every unit tracked, every sale counted and every invoice sent to Xero.</p>
+      <p class="lead" style="margin-top:22px">One system for a central warehouse, its shops and a mobile ordering app for customers: every unit tracked, every sale counted and every invoice sent to Xero.</p>
       <div class="cta">
-        <a class="btn gold-b" href="contact.html#portal">Talk to us about your business</a>
+        <a class="btn gold-b" href="contact.html#portal">Ask for a demo</a>
         <a class="btn line" href="#how">See how it works</a>
       </div>
     </div>
@@ -443,12 +467,12 @@ ws = head('Stock and sales system for warehouses and shops · Artixsoft',
     <div class="head center">
       <h2>Made for everyone in the business</h2>
       <div class="rule"></div>
-      <p class="lead center">The warehouse, each shop and every trade customer see only what they need, all on one stock ledger.</p>
+      <p class="lead center">The warehouse, each shop and every customer see only what they need, all on one stock ledger.</p>
     </div>
     <div class="who">
       <article><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 10 12 4l9 6v10H3z"/><path d="M7 20v-6h10v6M7 17h10"/></svg></div><h3>For the warehouse</h3><ul><li>Supplier receipts with lot and expiry</li><li>Transfers to shops, earliest expiry first</li><li>Trade order desk: approve, pick and dispatch</li><li>Stocktakes with blind counts</li><li>A walk-in till for trade sales</li></ul></article>
       <article><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 9h16l-1.5-4h-13z"/><path d="M5 9v11h14V9M9 20v-6h6v6"/></svg></div><h3>For the shops</h3><ul><li>A barcode till for cash and card</li><li>Promotions that apply themselves</li><li>Refunds with supervisor approval</li><li>Restock requests to the warehouse</li><li>Each shop sees only its own stock</li></ul></article>
-      <article><div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2.5l2.2 11h10.6L20.5 8H7"/></svg></div><h3>For trade customers</h3><ul><li>An online catalogue at their own prices</li><li>Tier pricing, volume breaks and contract prices</li><li>Backorders shown before they order</li><li>Delivery or pick-up, with live order status</li><li>Invoices and payment status in one place</li></ul></article>
+      <article><div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2.5l2.2 11h10.6L20.5 8H7"/></svg></div><h3>For customers</h3><ul><li>A mobile app with their own prices</li><li>Tier pricing, volume breaks and contract prices</li><li>Backorders shown before they order</li><li>Delivery or pick-up, with live order status</li><li>Invoices and payment status in one place</li></ul></article>
     </div>
   </div>
 </section>
@@ -464,8 +488,24 @@ ws = head('Stock and sales system for warehouses and shops · Artixsoft',
       <div><h3>Receive</h3><p>The warehouse books in each delivery with lot and expiry. Every line is a ledger movement that can't be edited.</p></div>
       <div><h3>Transfer</h3><p>Shops request stock. Rules stop items a shop doesn't sell, and the oldest stock leaves first.</p></div>
       <div><h3>Sell</h3><p>Fast tills with cash or card, automatic offers, 5c rounding, approved refunds and a blind close.</p></div>
-      <div><h3>Order online</h3><p>Trade customers order at their prices. Local orders go with our own driver, interstate by courier.</p></div>
+      <div><h3>Order in the app</h3><p>Customers order from their phone at their prices. Local orders go with our own driver, interstate by courier.</p></div>
       <div><h3>Invoice</h3><p>Each dispatch creates its invoice and sends it to Xero, with safe retries and reconciliation.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="proj dark" id="app">
+  <div class="wrap">
+    <div class="txt">
+      <div class="pbrand"><span class="m">{WS_MARK}</span>Customer app<span class="tag">iPhone and Android</span></div>
+      <h2>Customers order from their phone.</h2>
+      <p>Cafes, caterers and grocers browse at their own prices, order in a few taps and follow each order from the warehouse to their door.</p>
+      {feats([("Their prices, worked out for them:","tiers, volume breaks and contract prices."),("Backorders up front,","before they place the order."),("Live order status,","from approval to delivery."),("Invoices and payments","synced from Xero.")])}
+    </div>
+    <div class="stage" style="aspect-ratio:1.25" role="img" aria-label="The customer ordering app on three phones: catalogue, cart and order tracking">
+      <div class="phone" style="left:2%;top:12%;width:31%;rotate:-6deg"><div class="in">{APP_CART}</div></div>
+      <div class="phone" style="right:2%;top:12%;width:31%;rotate:6deg"><div class="in">{APP_TRACK}</div></div>
+      <div class="phone" style="left:33%;top:0;width:34%;z-index:2"><div class="in">{APP_CAT}</div></div>
     </div>
   </div>
 </section>
@@ -503,13 +543,13 @@ ws = head('Stock and sales system for warehouses and shops · Artixsoft',
 <section class="proj white" id="trade">
   <div class="wrap">
     <div class="txt">
-      <div class="pbrand"><span class="m">{WS_MARK}</span>Trade ordering<span class="tag">B2B portal</span></div>
-      <h2>Wholesale customers order online, at their own prices.</h2>
-      <p>Cafes, caterers and grocers sign in to their own portal. The warehouse approves, picks and dispatches from one order desk.</p>
-      {feats([("Their prices, worked out for them:","tiers, volume breaks and contract prices."),("Backorders up front:","six now, two when stock arrives, shown before they submit."),("Stock reserved on approval,","so nothing is sold twice."),("Own driver for local orders,","a courier for interstate and long-distance ones.")])}
+      <div class="pbrand"><span class="m">{WS_MARK}</span>Order desk<span class="tag">Warehouse</span></div>
+      <h2>Every order approved, picked and shipped from one desk.</h2>
+      <p>Orders from the app land at the warehouse order desk, on a desktop or a tablet. The same orders are open on the web for customers at a desk.</p>
+      {feats([("Stock reserved on approval,","so nothing is sold twice."),("Backorders filled","from the next delivery, or cancelled with a reason."),("Own driver for local orders,","a courier for interstate and long-distance ones."),("Stock leaves the ledger","only when the order ships.")])}
     </div>
-    <div class="stage" style="aspect-ratio:1.25" role="img" aria-label="A trade customer's cart, and the warehouse order desk on a tablet">
-      {shot('ws-b2b-cart.png','Trade portal','left:0;top:0;width:84%')}
+    <div class="stage" style="aspect-ratio:1.25" role="img" aria-label="A customer's order on the web, and the warehouse order desk on a tablet">
+      {shot('ws-b2b-cart.png','Customer orders on the web','left:0;top:0;width:84%')}
       {tab_port('ws-tablet-orders.png','right:0;bottom:0;width:36%')}
     </div>
   </div>
@@ -544,7 +584,7 @@ ws = head('Stock and sales system for warehouses and shops · Artixsoft',
     </div>
   </div>
 </section>
-{CONTACT.replace('Ready to upgrade your digital operations?','Running a warehouse, shops or a wholesale business?').replace("Tell us about your business and the workflow that eats your week. We'll come back with a plain-English plan.","Tell us how your stock, tills and orders work today. We'll show you this system and plan one that fits.").replace('href="contact.html">Contact us','href="contact.html#portal">Talk to us')}
+{CONTACT.replace('Ready to upgrade your digital operations?','Running a warehouse, shops or a wholesale business?').replace("Tell us about your business and the workflow that eats your week. We'll come back with a plain-English plan.","See the system with your own products, sites and customers.").replace('href="contact.html">Contact us','href="contact.html#portal">Ask for a demo')}
 </main>
 """ + FOOTER
 open(OUT+'stock-and-sales.html','w').write(ws)
