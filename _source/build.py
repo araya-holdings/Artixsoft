@@ -150,6 +150,7 @@ AT_PARENT = f'''<div class="at-app" aria-hidden="true">{SB}<div class="pad">
 <div class="btn-at">Message the tutor</div>
 </div><div class="tabs at"><span class="on"><i></i>Progress</span><span><i></i>Lessons</span><span><i></i>Messages</span></div></div>'''
 
+WS_MARK = '<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#15131c"/><path d="M10 21 24 13l14 8v15H10z" fill="none" stroke="#ff6a3d" stroke-width="3" stroke-linejoin="round"/><path d="M17 36v-9h14v9M17 31h14" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>'
 def svc_icon(d): return f'<div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">{d}</svg></div>'
 
 CONTACT = f'''<section class="sec" id="contact">
@@ -226,8 +227,8 @@ open(OUT+'index.html','w').write(home)
 
 # ---------------- PROJECTS ----------------
 proj = head('Our projects · Artixsoft',
-  'Projects built by Artixsoft: Get Licence for driving instructors, the FDC Portal for family day care services, Event Rentals for Brisbane, and Araya Tuition for tutors.',
-  'Our projects page of the Artixsoft website. Shows a driving instructor booking app on a laptop and phone, a family day care portal in a browser and tablet, and an event rentals mobile app on three phones, and a tutoring platform with a live session monitor on a laptop and a parent progress report on a phone, each with a feature list, under a photo header of a studio desk, in charcoal, coral and white bands.') + header('projects') + f'''<main>
+  'Projects built by Artixsoft: Get Licence for driving instructors, the FDC Portal for family day care services, a stock and sales system for warehouses and shops, Event Rentals for Brisbane, and Araya Tuition for tutors.',
+  'Our projects page of the Artixsoft website. Shows a driving instructor booking app on a laptop and phone, a family day care portal in a browser and tablet, and an event rentals mobile app on three phones, a tutoring platform with a live session monitor on a laptop and a parent progress report on a phone, and a warehouse and shop stock system with its dashboard on a laptop and till on a tablet, each with a feature list, under a photo header of a studio desk, in charcoal, coral and white bands.') + header('projects') + f'''<main>
 <section class="photo short" style="--img:url(img/studio.jpg)">
   <div class="wrap">
     <div class="copy">
@@ -321,6 +322,28 @@ proj = head('Our projects · Artixsoft',
     </div>
   </div>
 </section>
+<section class="proj dark" id="stock-and-sales">
+  <div class="wrap">
+    <div class="txt">
+      <div class="pbrand"><span class="m">{WS_MARK}</span>Stock and sales<span class="tag">Warehouse, shops and trade orders</span></div>
+      <h2>One system for a warehouse, two shops and wholesale customers.</h2>
+      <p>Stock control, shop tills, an online ordering portal for trade customers and Xero invoicing, all on one stock ledger. Built for DeAfrique.</p>
+      <ul class="feats">
+        <li><span><b>Every unit tracked</b> through receipts, transfers, sales and counts.</span></li>
+        <li><span><b>Fast barcode tills</b> with automatic offers and approved discounts.</span></li>
+        <li><span><b>Trade customers order online</b> at their own prices, with backorders.</span></li>
+        <li><span><b>Invoices sent to Xero</b> exactly once, with reconciliation.</span></li>
+      </ul>
+      <a class="btn gold-b" href="stock-and-sales.html">See the case study</a>
+    </div>
+    <div class="stage" style="aspect-ratio:1.22" role="img" aria-label="Owner dashboard on a laptop and the shop till on a tablet">
+      <div class="laptop" style="left:0;top:4%;width:88%"><div class="scr"><div><img src="img/ws-dashboard.png" alt=""></div></div><div class="base"></div></div>
+      <div class="tablet port" style="right:0;bottom:0;width:34%"><div class="in"><img src="img/ws-tablet-till.png" alt=""></div></div>
+      {float_("left:2%;bottom:6%","Sale complete","Shop 1 till")}
+    </div>
+  </div>
+</section>
+
 {CONTACT.replace('Ready to upgrade your digital operations?','Want something like this for your business?')}
 </main>
 ''' + FOOTER
@@ -385,6 +408,146 @@ fdc = head('FDC Portal · Family day care software by Artixsoft',
 </main>
 ''' + FOOTER
 open(OUT+'fdc-portal.html','w').write(fdc)
+# ---------------- STOCK AND SALES (warehouse, shops, trade ordering) ----------------
+def shot(src, label, style, alt=''):
+    return f'<div class="browser" style="position:absolute;{style}"><div class="bar"><i></i><i></i><i></i><span>{label}</span></div><div class="view"><img src="img/{src}" alt="{alt}" loading="lazy"></div></div>'
+def tab_port(src, style):
+    return f'<div class="tablet port" style="{style}"><div class="in"><img src="img/{src}" alt="" loading="lazy"></div></div>'
+def feats(items):
+    return '<ul class="feats">' + ''.join(f'<li><span><b>{b}</b> {t}</span></li>' for b,t in items) + '</ul>'
+
+ws = head('Stock and sales system for warehouses and shops · Artixsoft',
+  'A stock, point of sale and wholesale ordering system by Artixsoft: one warehouse, several shops, an online portal for trade customers and Xero accounting, all on one stock ledger.',
+  'Case study page for a warehouse, shop and wholesale ordering system built by Artixsoft for DeAfrique. Dark hero with the owner dashboard on a laptop and the shop till on a tablet, who it is for, a five-step workflow, then feature bands with real screens in browser and tablet mockups, in charcoal, coral and white.') + header('projects') + f"""<main class="ws">
+<section class="proj dark ws-hero">
+  <div class="wrap">
+    <div class="txt">
+      <span class="pill"><i></i>Case study · Warehouse, shops and trade orders</span>
+      <h1 style="margin-top:22px">Stock, tills and wholesale orders in <span class="gold">one system.</span></h1>
+      <p class="lead" style="margin-top:22px">We built DeAfrique a single system for its central warehouse, two shops and trade customers: every unit tracked, every sale counted and every invoice sent to Xero.</p>
+      <div class="cta">
+        <a class="btn gold-b" href="contact.html#portal">Talk to us about your business</a>
+        <a class="btn line" href="#how">See how it works</a>
+      </div>
+    </div>
+    <div class="stage" style="aspect-ratio:1.22" role="img" aria-label="Owner dashboard on a laptop and the shop till on a tablet">
+      <div class="laptop" style="left:0;top:4%;width:88%"><div class="scr"><div><img src="img/ws-dashboard.png" alt=""></div></div><div class="base"></div></div>
+      {tab_port('ws-tablet-till.png','right:0;bottom:0;width:34%')}
+      {float_("left:2%;bottom:6%","Invoice sent to Xero","Exactly once, even after a timeout")}
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="features">
+  <div class="wrap">
+    <div class="head center">
+      <h2>Made for everyone in the business</h2>
+      <div class="rule"></div>
+      <p class="lead center">The warehouse, each shop and every trade customer see only what they need, all on one stock ledger.</p>
+    </div>
+    <div class="who">
+      <article><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 10 12 4l9 6v10H3z"/><path d="M7 20v-6h10v6M7 17h10"/></svg></div><h3>For the warehouse</h3><ul><li>Supplier receipts with lot and expiry</li><li>Transfers to shops, earliest expiry first</li><li>Trade order desk: approve, pick and dispatch</li><li>Stocktakes with blind counts</li><li>A walk-in till for trade sales</li></ul></article>
+      <article><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 9h16l-1.5-4h-13z"/><path d="M5 9v11h14V9M9 20v-6h6v6"/></svg></div><h3>For the shops</h3><ul><li>A barcode till for cash and card</li><li>Promotions that apply themselves</li><li>Refunds with supervisor approval</li><li>Restock requests to the warehouse</li><li>Each shop sees only its own stock</li></ul></article>
+      <article><div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2.5l2.2 11h10.6L20.5 8H7"/></svg></div><h3>For trade customers</h3><ul><li>An online catalogue at their own prices</li><li>Tier pricing, volume breaks and contract prices</li><li>Backorders shown before they order</li><li>Delivery or pick-up, with live order status</li><li>Invoices and payment status in one place</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark" id="how">
+  <div class="wrap">
+    <div class="head">
+      <h2>From supplier delivery to a reconciled invoice</h2>
+      <div class="rule"></div>
+      <p class="lead">Every step writes to the same ledger, so stock, sales and accounts always agree.</p>
+    </div>
+    <div class="steps five">
+      <div><h3>Receive</h3><p>The warehouse books in each delivery with lot and expiry. Every line is a ledger movement that can't be edited.</p></div>
+      <div><h3>Transfer</h3><p>Shops request stock. Rules stop items a shop doesn't sell, and the oldest stock leaves first.</p></div>
+      <div><h3>Sell</h3><p>Fast tills with cash or card, automatic offers, 5c rounding, approved refunds and a blind close.</p></div>
+      <div><h3>Order online</h3><p>Trade customers order at their prices. Local orders go with our own driver, interstate by courier.</p></div>
+      <div><h3>Invoice</h3><p>Each dispatch creates its invoice and sends it to Xero, with safe retries and reconciliation.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="proj white" id="stock">
+  <div class="wrap">
+    <div class="txt">
+      <div class="pbrand"><span class="m">{WS_MARK}</span>Stock control<span class="tag">Warehouse and shops</span></div>
+      <h2>Every unit accounted for.</h2>
+      <p>Stock only changes through receipts, transfers, sales, refunds and counts, and every change names the document and the person behind it.</p>
+      {feats([("Assortment rules","refuse stock a shop doesn't carry, before anything is written."),("Approved transfers","reserve stock at the warehouse, then track it in transit."),("Lots and expiry dates","so short-dated stock is sold first."),("Stocktakes and blind counts","with variances for a supervisor to review.")])}
+    </div>
+    <div class="stage" style="aspect-ratio:1.3" role="img" aria-label="A transfer request refused by the assortment rule">
+      {shot('ws-transfer.png','Transfers','left:0;top:6%;width:100%')}
+      {float_("right:4%;bottom:6%","Transfer refused","Shop 2 doesn't stock hair products")}
+    </div>
+  </div>
+</section>
+
+<section class="proj flip" id="tills">
+  <div class="wrap">
+    <div class="txt">
+      <div class="pbrand"><span class="m">{WS_MARK}</span>Point of sale<span class="tag">Desktop or tablet</span></div>
+      <h2>A till your staff learn in minutes.</h2>
+      <p>Built for a barcode scanner: one box, scan or type a code, press Enter. It works on a desktop or a tablet behind the counter.</p>
+      {feats([("Cash or card,","with GST shown and every total rounded to the nearest 5c."),("Promotions that apply themselves,","from spend-and-save offers to short Crazy Sales."),("Discounts under control:","a supervisor approves anything below the margin floor."),("Blind close","for each register, with the variance shown after the count.")])}
+    </div>
+    <div class="stage" style="aspect-ratio:1.25" role="img" aria-label="The shop till asking for supervisor approval, and the till on a tablet">
+      {shot('ws-discount.png','Shop 1 register','left:0;top:0;width:84%')}
+      {tab_port('ws-tablet-till.png','right:0;bottom:0;width:36%')}
+    </div>
+  </div>
+</section>
+
+<section class="proj white" id="trade">
+  <div class="wrap">
+    <div class="txt">
+      <div class="pbrand"><span class="m">{WS_MARK}</span>Trade ordering<span class="tag">B2B portal</span></div>
+      <h2>Wholesale customers order online, at their own prices.</h2>
+      <p>Cafes, caterers and grocers sign in to their own portal. The warehouse approves, picks and dispatches from one order desk.</p>
+      {feats([("Their prices, worked out for them:","tiers, volume breaks and contract prices."),("Backorders up front:","six now, two when stock arrives, shown before they submit."),("Stock reserved on approval,","so nothing is sold twice."),("Own driver for local orders,","a courier for interstate and long-distance ones.")])}
+    </div>
+    <div class="stage" style="aspect-ratio:1.25" role="img" aria-label="A trade customer's cart, and the warehouse order desk on a tablet">
+      {shot('ws-b2b-cart.png','Trade portal','left:0;top:0;width:84%')}
+      {tab_port('ws-tablet-orders.png','right:0;bottom:0;width:36%')}
+    </div>
+  </div>
+</section>
+
+<section class="proj dark flip" id="xero">
+  <div class="wrap">
+    <div class="txt">
+      <div class="pbrand"><span class="m">{WS_MARK}</span>Accounting<span class="tag">Xero</span></div>
+      <h2>Every invoice reaches Xero, exactly once.</h2>
+      <p>When an order ships, its invoice is created and queued in the same step. If Xero is slow or down, the system keeps trying without ever making a duplicate.</p>
+      {feats([("Automatic retries","after 1, 2, 4, 8 and 16 minutes."),("One key per invoice,","so a retry can't create a second one."),("Reconciliation","checks every invoice against Xero itself."),("Payments read back","so trade customers see what they owe.")])}
+    </div>
+    <div class="stage" style="aspect-ratio:1.3" role="img" aria-label="The Xero sync queue showing an invoice sent after a timeout">
+      {shot('ws-xero.png','Xero sync','left:0;top:6%;width:100%')}
+      {float_("left:4%;bottom:4%","Sent after a timeout","One invoice, one Xero id")}
+    </div>
+  </div>
+</section>
+
+<section class="proj white" id="owner">
+  <div class="wrap">
+    <div class="txt">
+      <div class="pbrand"><span class="m">{WS_MARK}</span>For the owner<span class="tag">Reports and control</span></div>
+      <h2>The whole business on one screen.</h2>
+      <p>Takings, margin and what is waiting for someone, across every site, with exports for the bookkeeper and a full audit log.</p>
+      {feats([("Daily dashboard","by register: sales, refunds, GST, discounts and margin."),("Session reports","with sales by tender and cash variances."),("Campaigns you can test","on any date before they go live."),("Every refusal and approval logged:","who, when and what.")])}
+    </div>
+    <div class="stage" style="aspect-ratio:1.25" role="img" aria-label="Register session report and a promotion price check">
+      {shot('ws-session.png','Sessions','left:0;top:0;width:82%')}
+      {shot('ws-promotions.png','Promotions','right:0;bottom:0;width:60%')}
+    </div>
+  </div>
+</section>
+{CONTACT.replace('Ready to upgrade your digital operations?','Running a warehouse, shops or a wholesale business?').replace("Tell us about your business and the workflow that eats your week. We'll come back with a plain-English plan.","Tell us how your stock, tills and orders work today. We'll show you this system and plan one that fits.").replace('href="contact.html">Contact us','href="contact.html#portal">Talk to us')}
+</main>
+""" + FOOTER
+open(OUT+'stock-and-sales.html','w').write(ws)
 open(OUT+'img/favicon.svg','w').write(LOGO.replace(' aria-hidden="true"',' xmlns="http://www.w3.org/2000/svg"'))
 print('ok')
 

@@ -322,3 +322,15 @@ footer .logo{font-size:17px}footer .logo svg{width:32px;height:32px}
 .at-app .tabs span{display:grid;justify-items:center;gap:.8cqw}
 .at-app .tabs i{width:6cqw;height:6cqw;border-radius:2cqw;background:#e1def5}
 .at-app .tabs .on{color:#3d3a9e}.at-app .tabs .on i{background:#3d3a9e}
+
+/* stock and sales case study */
+.ws-hero{padding-top:clamp(150px,16vw,190px)}
+.tablet.port{border-radius:8%/6.5%}
+.tablet.port>.in{aspect-ratio:820/1014;border-radius:3.2%/2.6%}
+.tablet img,.browser .view img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left}
+.browser .view img{position:absolute;inset:0}
+.ws .who .ic{background:var(--goldp)}
+.ws .who .ic svg{stroke:var(--gold2)}
+.steps.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:1100px){.steps.five{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.steps.five{grid-template-columns:1fr}}
