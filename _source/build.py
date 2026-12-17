@@ -23,6 +23,8 @@ def head(title, desc, search):
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<script>document.documentElement.classList.add('js')</script>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 '''
 
 def header(cur):
@@ -52,7 +54,38 @@ FOOTER = f'''<footer>
 </footer>
 <script>{{for(const e of document.querySelectorAll('.yr'))e.textContent=new Date().getFullYear();
 const fit=()=>{{for(const v of document.querySelectorAll('.browser .view')){{const f=v.querySelector('iframe');if(f)f.style.transform='scale('+v.clientWidth/1280+')'}}}};
-fit();const ro=new ResizeObserver(fit);for(const v of document.querySelectorAll('.browser .view'))ro.observe(v)}}</script>
+fit();const ro=new ResizeObserver(fit);for(const v of document.querySelectorAll('.browser .view'))ro.observe(v)}}
+(()=>{{const top=document.querySelector('.top');const onS=()=>{{top&&top.classList.toggle('scrolled',scrollY>40);for(const b of document.querySelectorAll('.photo .bgimg'))b.style.setProperty('--py',Math.min(scrollY,900)*.25+'px')}};addEventListener('scroll',onS,{{passive:true}});onS();
+const sel='.head,.svc article,.steps>div,.ctaband,.proj .txt>*,.proj .stage,.who article,.grid2>*,.formgrid>*';
+const els=[...document.querySelectorAll(sel)].filter(e=>!e.closest('.photo'));
+const io=new IntersectionObserver(es=>{{for(const e of es)if(e.isIntersecting){{e.target.classList.add('shown');io.unobserve(e.target)}}}},{{rootMargin:'0px 0px -8% 0px'}});
+for(const e of els){{const sib=[...e.parentElement.children].filter(c=>c.matches(sel));e.style.setProperty('--d',Math.min(sib.indexOf(e),6)*.08+'s');e.classList.add('rv');io.observe(e)}}
+if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches){{
+for(const c of document.querySelectorAll('.svc article,.who article,.steps>div'))c.addEventListener('pointermove',ev=>{{const r=c.getBoundingClientRect();c.style.setProperty('--mx',ev.clientX-r.left+'px');c.style.setProperty('--my',ev.clientY-r.top+'px')}});
+for(const s of document.querySelectorAll('.stage')){{s.addEventListener('pointermove',ev=>{{const r=s.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;s.style.setProperty('--ry',x*8+'deg');s.style.setProperty('--rx',-y*6+'deg')}});s.addEventListener('pointerleave',()=>{{s.style.setProperty('--ry','0deg');s.style.setProperty('--rx','0deg')}})}}}}}})();
+(()=>{{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+for(const cv of document.querySelectorAll('canvas.net')){{const host=cv.parentElement,cx=cv.getContext('2d');let W,H,D,nodes=[],pulses=[],mouse=null,run=true,t0=performance.now();
+const size=()=>{{D=Math.min(devicePixelRatio||1,2);W=host.clientWidth;H=host.clientHeight;cv.width=W*D;cv.height=H*D;cx.setTransform(D,0,0,D,0,0);
+const n=Math.round(Math.min(90,Math.max(36,W*H/13000)));nodes=Array.from({{length:n}},()=>({{x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:Math.random()*1.8+1.3,h:Math.random()<.28}}))}};
+size();new ResizeObserver(size).observe(host);
+host.addEventListener('pointermove',e=>{{const r=host.getBoundingClientRect();mouse={{x:e.clientX-r.left,y:e.clientY-r.top}}}});host.addEventListener('pointerleave',()=>mouse=null);
+new IntersectionObserver(es=>{{run=es[0].isIntersecting;if(run)requestAnimationFrame(draw)}}).observe(host);
+const L=170;
+function draw(now){{if(!run)return;const t=(now-t0)/1000;cx.clearRect(0,0,W,H);
+for(const p of nodes){{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+if(mouse){{const dx=mouse.x-p.x,dy=mouse.y-p.y,d=Math.hypot(dx,dy);if(d<180){{p.x+=dx*.004;p.y+=dy*.004}}}}}}
+const fade=x=>.3+.7*Math.min(1,Math.max(0,(x/W-.25)/.45));
+cx.lineWidth=1.2;
+for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){{const a=nodes[i],b=nodes[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<L){{const o=(1-d/L)*.85*fade((a.x+b.x)/2);
+cx.strokeStyle=`rgba(255,255,255,${{o}})`;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke();
+if(pulses.length<40&&Math.random()<.0025)pulses.push({{a,b,k:0,s:.006+Math.random()*.01}})}}}}
+if(mouse)for(const p of nodes){{const d=Math.hypot(mouse.x-p.x,mouse.y-p.y);if(d<180){{cx.strokeStyle=`rgba(255,138,92,${{(1-d/180)*.8}})`;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(mouse.x,mouse.y);cx.stroke()}}}}
+for(const p of nodes){{const f=fade(p.x),tw=p.h?.6+.4*Math.sin(t*2+p.x):1;cx.fillStyle=p.h?`rgba(255,138,92,${{f*tw}})`:`rgba(255,255,255,${{f*.85}})`;cx.beginPath();cx.arc(p.x,p.y,p.h?p.r+1.2:p.r,0,7);cx.fill();
+if(p.h){{cx.strokeStyle=`rgba(255,138,92,${{f*.35*tw}})`;cx.beginPath();cx.arc(p.x,p.y,p.r+5+3*Math.sin(t*2+p.y),0,7);cx.stroke()}}}}
+pulses=pulses.filter(q=>(q.k+=q.s)<1&&Math.hypot(q.a.x-q.b.x,q.a.y-q.b.y)<L*1.1);
+for(const q of pulses){{const x=q.a.x+(q.b.x-q.a.x)*q.k,y=q.a.y+(q.b.y-q.a.y)*q.k,g=cx.createRadialGradient(x,y,0,x,y,12);g.addColorStop(0,'rgba(255,200,170,.95)');g.addColorStop(.35,'rgba(255,106,61,.6)');g.addColorStop(1,'rgba(255,106,61,0)');cx.fillStyle=g;cx.beginPath();cx.arc(x,y,12,0,7);cx.fill()}}
+requestAnimationFrame(draw)}}
+requestAnimationFrame(draw)}}}})();</script>
 </body>
 </html>
 '''
@@ -210,6 +243,7 @@ home = head('Artixsoft · Websites, systems and apps for small business',
   'Artixsoft is a Brisbane digital studio building beautiful websites, business portals, workflows, automation and mobile apps for small businesses.',
   'Home page of Artixsoft, a Brisbane digital studio that builds websites, business portals, workflows, automation and mobile apps for small businesses. Charcoal and coral design with a full-width photo hero of a shop owner using a tablet, glass badges, service cards, a four-step process and a contact card.') + header('home') + f'''<main>
 <section class="photo" style="--img:url(img/hero.jpg)">
+  <div class="bgimg" aria-hidden="true"></div><canvas class="net" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="copy">
       <span class="pill"><i></i>Brisbane digital studio</span>
@@ -224,6 +258,8 @@ home = head('Artixsoft · Websites, systems and apps for small business',
   <div class="glass two"><span class="ic">{CHECK}</span><span>Booking confirmed<small>Added to the calendar</small></span></div>
   <div class="glass"><span class="ic">{CHECK}</span><span>Reminder sent<small>Automatically, by SMS</small></span></div>
 </section>
+
+<div class="ticker" aria-hidden="true"><div class="row"><span>Websites</span><span>Mobile apps</span><span>Business portals</span><span>Workflows</span><span>Automation</span><span>Bookings and payments</span><span>Customer apps</span><span>Dashboards</span><span>Websites</span><span>Mobile apps</span><span>Business portals</span><span>Workflows</span><span>Automation</span><span>Bookings and payments</span><span>Customer apps</span><span>Dashboards</span></div></div>
 
 <section class="sec" id="services">
   <div class="wrap">
@@ -266,6 +302,7 @@ proj = head('Our projects · Artixsoft',
   'Projects built by Artixsoft: Get Licence for driving instructors, the FDC Portal for family day care services, a stock and sales system for warehouses and shops, Event Rentals for Brisbane, and Araya Tuition for tutors.',
   'Our projects page of the Artixsoft website. Shows a driving instructor booking app on a laptop and phone, a family day care portal in a browser and tablet, and an event rentals mobile app on three phones, a tutoring platform with a live session monitor on a laptop and a parent progress report on a phone, and a warehouse and shop stock system with its dashboard on a laptop and till on a tablet, each with a feature list, under a photo header of a studio desk, in charcoal, coral and white bands.') + header('projects') + f'''<main>
 <section class="photo short" style="--img:url(img/studio.jpg)">
+  <div class="bgimg" aria-hidden="true"></div><canvas class="net" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="copy">
       <span class="pill"><i></i>Our projects</span>
@@ -390,6 +427,7 @@ fdc = head('FDC Portal · Family day care software by Artixsoft',
   'FDC Portal is an office portal and educator tablet app for family day care services in Australia: forms, daily checklists, home visits, enrolments and compliance in one place.',
   'Product page for FDC Portal, family day care software made by Artixsoft. Opens with a photo of an educator playing with toddlers, then who it is for, compliance features with laptop and tablet mockups, and a demo request, in charcoal, coral and green.') + header('projects') + f'''<main>
 <section class="photo" style="--img:url(img/fdc.jpg)">
+  <div class="bgimg" aria-hidden="true"></div><canvas class="net" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="copy">
       <span class="pill"><i></i>FDC Portal for family day care</span>
@@ -643,6 +681,7 @@ contact = head('Contact us · Artixsoft',
   'Contact Artixsoft. Fill out your details and one of our team will contact you soon.',
   'Contact page of the Artixsoft website. A photo header, then an enquiry form for name, business, email, phone, what you need and a message, beside a short note on what happens next, in charcoal and coral.') + header('contact') + f'''<main>
 <section class="photo short" style="--img:url(img/hero.jpg)">
+  <div class="bgimg" aria-hidden="true"></div><canvas class="net" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="copy">
       <span class="pill"><i></i>Contact us</span>
